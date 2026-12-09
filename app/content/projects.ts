@@ -331,60 +331,48 @@ const CB = { label: "Coverbase", brand: "coverbase" } as const;
 const TT = { label: "Toptal", brand: "toptal" } as const;
 const RV = { label: "Red Valley", brand: "redvalley" } as const;
 
-const PC_PROJECT = img(
-  "parque-caudal-project.webp",
-  "El proyecto section: Un proyecto pensado a otra escala, with 15 apartments, 5 floors and 3 typologies, common areas as tags and a corner render of the building",
-  1440,
-  1024,
-);
-const PC_TYPES = img(
-  "parque-caudal-types.webp",
-  "Tipologías section: Encuentra tu espacio, three apartment cards with floor plan, area, terrace, parking and a WhatsApp button",
-  1440,
-  1170,
-);
-const PC_CONTACT = img(
-  "parque-caudal-contact.webp",
-  "Contact section: WhatsApp button first, email link second and a callback form third, with the sales team's daily hours",
-  1440,
-  924,
-);
-const PC_GALLERY = img(
-  "parque-caudal-gallery-full.webp",
-  "Gallery section: Conoce Parque Caudal, with the facade render large and eight thumbnails from facade and corner to kitchen, lobby, pool and terrace",
-  1440,
-  1600,
-);
-const PC_SYSTEM = img(
-  "parque-caudal-system.webp",
-  "Visual system sheet: the PARQUE caudal wordmark on a dark panel above the palette and type scale title and the Tierra and Arena color primitives",
-  1400,
-  1200,
-);
+const pc = (n: string, alt: string, w: number, h: number) => img(`parque-caudal-${n}.webp`, alt, w, h);
+// Final brand and site, captured from parquecaudal.com and its brand manual (parquecaudal.com/marca).
+const PC_SITE_PROJECT = pc("site-project", "Live site, El proyecto: Un proyecto pensado a otra escala, with 15 apartments, 5 floors and 3 typologies, the common areas as tags and a dusk render of the building", 2000, 1250);
+const PC_SITE_TYPES = pc("site-types", "Live site, Tipologías: Encuentra tu espacio, with a switch between types A, B and C and the type A card with area, bedrooms, terrace, price and floor plan", 2000, 1250);
+const PC_SITE_GALLERY = pc("site-gallery", "Live site, gallery: Conoce Parque Caudal, with the facade render large and thumbnails of the interiors and amenities", 2000, 1639);
+const PC_SITE_PLANS = pc("site-plans", "Live site, Así se organiza el edificio: the typical floor plan, the rooftop terrace from above and an axonometric of the rooftop", 2000, 1250);
+const PC_SITE_FAQ = pc("site-faq", "Live site, Preguntas frecuentes: answers about delivery, payment and parking, with a WhatsApp button for any other question", 2000, 1250);
+const PC_SITE_CONTACT = pc("site-contact", "Live site, contact: WhatsApp first, the sales team's daily hours, an email link and a callback form", 2000, 1250);
+const PC_MOBILE_PROJECT = pc("mobile-project", "Live site on mobile: the project section with 15 apartments, 5 floors and 3 typologies, and a sticky WhatsApp button", 780, 1688);
+const PC_MOBILE_GALLERY = pc("mobile-gallery", "Live site on mobile: the swipeable gallery with the facade render", 780, 1688);
+const PC_MOBILE_CONTACT = pc("mobile-contact", "Live site on mobile: contact section with the sales team's hours, WhatsApp first and the callback form below", 780, 1688);
+const PC_BRAND_MANUAL = pc("brand-manual", "Brand manual: Identidad visual de Parque Caudal, with the vertical logo on cielo 900 and a side index from logo to downloads", 2000, 1250);
+const PC_LOGOS = pc("logos", "The vertical and horizontal logos on cielo 900: a window holding the sun and the water above the custom PARQUE lettering and caudal", 2000, 844);
+const PC_CONSTRUCTION = pc("construction", "Logo construction: the window at 40 by 60 s on a grid, the sun at its center with a radius of 9 s, waves at a 5 s step and 10 s between the symbol and PARQUE", 2000, 1422);
+const PC_VERSIONS_VERTICAL = pc("versions-vertical", "Vertical logo versions: color on dark, color on light, black and white, each with SVG, PNG and JPG downloads", 2000, 746);
+const PC_VERSIONS_SYMBOL = pc("versions-symbol", "Symbol versions: color on dark, color on light, black and white", 2000, 1000);
+const PC_BRAND_COLORS = pc("brand-colors", "Brand colors: cielo 900, white, arena 400, cielo 700 and arena 600, with hex and RGB values and their use", 2000, 635);
+const PC_PALETTE_FULL = pc("palette-full", "Full palette: tierra, arena, cielo, hoja and café scales, each with its role", 2000, 1592);
+const PC_COLOR_PAIRS = pc("color-pairs", "Text pairs with their contrast ratios, all AA and most AAA", 2000, 748);
+const PC_TYPE_SCALE = pc("type-scale", "Geist type scale from Display to Navegación, with mobile and desktop sizes and real copy from the site", 2000, 2416);
+const PC_PATTERNS = pc("patterns", "Graphic patterns: flowing caudal lines on cielo 900, the window as a photo frame, and a grid of windows for stationery", 2000, 1117);
+const PC_SOCIAL = pc("social", "Social assets: the symbol as a round profile photo at three sizes and the logo on a Facebook cover", 2000, 734);
+const PC_MISUSE = pc("misuse", "Incorrect uses: no stretching, rotating, recoloring, shadows, low contrast, photos without a scrim, retyped names or a changed stroke", 2000, 949);
+const PC_LOGO_ANIMATION: ProjectImage = {
+  src: "/media/parque-caudal-logo-animation.webp",
+  video: "/media/parque-caudal-logo-animation.mp4",
+  alt: "The animated symbol on cielo 900: the waves drift right in a 7-second loop while the sun and the straight lines hold still",
+  width: 864,
+  height: 1080,
+};
 const PC_VIDEO = {
-  src: "/media/parque-caudal-hero.mp4",
-  poster: "/media/parque-caudal-hero.webp",
-  alt: "Mobile hero intro: the wordmark and building settle in with parallax, then the page scrolls to the project section with 15 apartments, 5 floors and 3 typologies",
-  width: 590,
-  height: 1276,
+  src: "/media/parque-caudal-hero-v2.mp4",
+  poster: "/media/parque-caudal-hero-v2.webp",
+  alt: "Live site on mobile: the hero intro settles in with the updated logo and parallax, then the page scrolls to the project section with 15 apartments, 5 floors and 3 typologies",
+  width: 780,
+  height: 1688,
 };
 const PC_LAYERS = img(
   "parque-caudal-layers.webp",
   "Three phone frames side by side: the client’s raw render, flat and washed out; the same render graded with a deep blue sky and foliage framing the building; and the layer breakdown used for the motion",
   1600,
   1110,
-);
-const PC_PALETTE = img(
-  "parque-caudal-palette.webp",
-  "Visual system: the Tierra, Arena, Cielo, Hoja and Café color primitives taken from the hero",
-  1400,
-  1160,
-);
-const PC_TYPE = img(
-  "parque-caudal-type.webp",
-  "Visual system: the Geist type scale from Display to Navegación, at mobile and desktop sizes",
-  1400,
-  1568,
 );
 
 const TT_NOTE =
@@ -399,48 +387,83 @@ export const projects: Project[] = [
     year: 2026,
     employer: { label: "Freelance" },
     client: "Parque Caudal",
-    description: "A brand and pre-launch landing page for a 15-apartment building in Villavicencio, Colombia.",
-    teaser: "WhatsApp first: a one-page launch that lets buyers start the conversation",
-    image: PC_GALLERY,
+    url: "https://parquecaudal.com/",
+    description: "Brand and website for a 15-apartment building in Villavicencio, Colombia, designed and built in two weeks.",
+    teaser: "Designed and built in two weeks: a brand with motion and a WhatsApp-first site",
+    image: PC_SITE_PROJECT,
     coverVideo: { src: PC_VIDEO.src, poster: PC_VIDEO.poster, width: PC_VIDEO.width, height: PC_VIDEO.height },
     story: [
-      { type: "trio", left: PC_GALLERY, video: PC_VIDEO, right: PC_SYSTEM },
+      { type: "trio", left: PC_SITE_PROJECT, video: PC_VIDEO, right: PC_CONSTRUCTION },
       {
         type: "p",
-        text: "Parque Caudal is a five-floor building with 15 apartments in three typologies, in Villavicencio, Colombia. The developer needed a simple, credible one-page site to launch it and test early interest before investing in more sales tooling. I designed the logo and the website, and I’m also building it for launch. The final design is approved.",
+        text: "Parque Caudal is a five-floor building with 15 apartments in three typologies, in Villavicencio, Colombia. The developer needed a brand and a simple, credible website to launch it and start conversations with buyers. I designed the brand and the website and built the site myself, from logo to production, in two weeks. It’s one of my first projects carried end to end through both design and development, and it’s live at parquecaudal.com.",
       },
-      { type: "h", text: "Answering a buyer’s questions in order" },
+      { type: "h", text: "A window onto the landscape" },
       {
         type: "p",
-        text: "The page follows the questions a buyer asks: what it is, what the apartments are like, where it is and how to get in touch. Size, the three typologies and the common areas show up early, and nothing useful sits behind a form. I also reworked the renders the client shared. The originals were raw and washed out, so I made them feel more alive while keeping the architecture consistent.",
+        text: "Every apartment faces outward with its own terrace, so the view is part of what’s being sold. The symbol is a window onto the plains, holding three things from the territory: the sun, the water and the land. Its straight lines speak for the architecture and its curves for nature, so the building and its surroundings live in one mark. PARQUE is custom lettering that never gets replaced by a font, with caudal always beneath it.",
       },
-      { type: "h", text: "WhatsApp first, then email, then the form" },
+      { type: "images", items: [PC_LOGOS, PC_BRAND_MANUAL] },
+      { type: "h", text: "One module behind every line" },
       {
         type: "p",
-        text: "The client asked for a form, plus a WhatsApp button for people who might prefer it. I flipped the order: WhatsApp is the primary action across the page, email comes second and the form third. People don’t want to wait for a callback, and WhatsApp is how most people in Colombia already talk to businesses. I also suggested showing the sales team’s working hours right in the contact section, so people know when to expect an answer.",
+        text: "The logo is built on a single module, s, the width of the stem of the l in caudal, so the stroke of the symbol and the wordmark always match at any size. The window is 40 by 60 s, the sun sits at its exact center with a radius of 9 s, the two waves and two straight lines share a 5 s step, and 10 s separates the symbol from PARQUE. I drew color, light, black and white versions of the vertical logo, the horizontal logo and the symbol.",
+      },
+      { type: "images", items: [PC_CONSTRUCTION, PC_VERSIONS_VERTICAL, PC_VERSIONS_SYMBOL] },
+      { type: "h", text: "A brand that moves" },
+      {
+        type: "p",
+        text: "Caudal means flow, so the brand moves too. The waves drift right in a seamless 7-second loop, the sun follows the first wave 1.5 seconds behind and the straight lines hold still: the water flows and the land stays. I delivered it as a Lottie file and as an animated SVG that needs no libraries, and it falls back to the still symbol when someone has reduced motion turned on. On the site, the PARQUE letters rise one by one and caudal reveals beneath them.",
       },
       {
         type: "images",
-        items: [PC_PROJECT, PC_TYPES, PC_CONTACT],
-        // The contact section sits on top and larger than the preset, so the form reads at first glance.
+        items: [PC_LOGO_ANIMATION, PC_SOCIAL],
+        // The portrait clip stays phone-sized so it doesn't dwarf the social sheet.
         layout: [
-          { x: -17, y: 40, w: 391, rot: 2 },
-          { x: 660, y: 120, w: 300, rot: -2 },
-          { x: 330, y: 0, w: 430, rot: 0 },
+          { x: 30, y: 0, w: 270, rot: -2 },
+          { x: 340, y: 110, w: 560, rot: 2 },
         ],
       },
       { type: "h", text: "A brand built from a single render" },
       {
         type: "p",
-        text: "We started with a render of the building and nothing else: no logo, no colors, no type. So I built the visual system around the architecture: the PARQUE caudal logo, a palette taken from the brick, the sky and the foliage, dark and light sections that alternate down the page, and a Geist type scale. Nature is what sets this project apart, and every apartment faces outward with its own terrace and view, so I made it part of the brand, from the foliage framing the hero to the flowing lines behind each section.",
+        text: "We started with a render of the building and nothing else: no logo, no colors, no type. So I built the visual system around the architecture: a palette taken from the brick, the sky and the foliage, dark and light sections that alternate down the page, and a Geist type scale. Every text pair passes WCAG AA. Nature is what sets this project apart, so the flowing caudal lines and the window became patterns too. I packaged it all in a public brand manual, with every logo in SVG, PNG and JPG, the animated symbol, social assets and the rules for using them.",
       },
-      { type: "images", items: [PC_PALETTE, PC_TYPE] },
+      { type: "images", items: [PC_BRAND_COLORS, PC_PALETTE_FULL, PC_TYPE_SCALE] },
+      { type: "images", items: [PC_PATTERNS, PC_COLOR_PAIRS, PC_MISUSE] },
+      { type: "h", text: "Answering a buyer’s questions in order" },
+      {
+        type: "p",
+        text: "The page follows the questions a buyer asks: what it is, what the apartments are like, where it is and how to get in touch. Size, the three typologies and the common areas show up early, and nothing useful sits behind a form. I also reworked the renders the client shared. The originals were raw and washed out, so I made them feel more alive while keeping the architecture consistent.",
+      },
+      { type: "images", items: [PC_SITE_TYPES, PC_SITE_GALLERY, PC_SITE_PLANS] },
+      { type: "h", text: "WhatsApp first, then email, then the form" },
+      {
+        type: "p",
+        text: "The client asked for a form, plus a WhatsApp button for people who might prefer it. I flipped the order: WhatsApp is the primary action across the page, email comes second and the form third. People don’t want to wait for a callback, and WhatsApp is how most people in Colombia already talk to businesses. I also suggested showing the sales team’s working hours right in the contact section, so people know when to expect an answer.",
+      },
+      { type: "images", items: [PC_SITE_CONTACT, PC_SITE_FAQ] },
+      {
+        type: "images",
+        items: [PC_MOBILE_PROJECT, PC_MOBILE_GALLERY, PC_MOBILE_CONTACT],
+        // Three phone screens side by side, each at the same width.
+        layout: [
+          { x: 20, y: 40, w: 250, rot: -3 },
+          { x: 340, y: 0, w: 250, rot: 0 },
+          { x: 660, y: 40, w: 250, rot: 3 },
+        ],
+      },
       { type: "h", text: "Bringing a flat render to life" },
       {
         type: "p",
         text: "A render is a flat image. I split it into layers (sky, building, foliage and interface) and animated them strategically, with a slow push-in and parallax at different depths, so the hero feels alive instead of static. The clip at the top shows the intro and the scroll into the project section on mobile. Below, from left to right: the raw render, the same render graded with foliage framing the building, and the layers I split it into for motion.",
       },
       { type: "images", items: [PC_LAYERS] },
+      { type: "h", text: "From design to production in two weeks" },
+      {
+        type: "p",
+        text: "I built the site in Next.js and Tailwind from my own design tokens, so the dark and light themes, the type scale and the motion carried over one to one. The callback form validates each field and hands leads to the sales team, WhatsApp, email and form actions are measured in analytics, and the parallax and long animations switch off for people who prefer reduced motion.",
+      },
     ],
   },
   {
